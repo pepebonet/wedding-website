@@ -198,8 +198,9 @@ function closeLightbox() { $("#lightbox").classList.remove("show"); }
 /* ----------------------------------------------------------------------
    IBAN copy
    ---------------------------------------------------------------------- */
-function copyValue(valEl, btnEl, copiedKey) {
-  const val = valEl.textContent.trim();
+function copyValue(valEl, btnEl, copiedKey, stripSpaces = false) {
+  let val = valEl.textContent.trim();
+  if (stripSpaces) val = val.replace(/\s+/g, ""); // IBAN is shown grouped, copied compact
   const done = () => {
     const orig = btnEl.textContent;
     btnEl.textContent = t(copiedKey);
@@ -351,7 +352,7 @@ function setupChrome() {
   $$(".lang-btn").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
   // IBAN copy
-  $("#ibanCopy").addEventListener("click", () => copyValue($("#ibanVal"), $("#ibanCopy"), "gifts.copied"));
+  $("#ibanCopy").addEventListener("click", () => copyValue($("#ibanVal"), $("#ibanCopy"), "gifts.copied", true));
 
   // Hotel booking code copy
   $("#stayCodeCopy").addEventListener("click", () => copyValue($("#stayCodeVal"), $("#stayCodeCopy"), "stay.copied"));
